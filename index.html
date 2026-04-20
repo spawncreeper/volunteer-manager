@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Flow Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Volunteer Task Tracker</p>
+        <h1>Keep your team moving with a simple kanban board.</h1>
+        <p class="hero-copy">
+          Add volunteer tasks, assign owners, set priority, and drag cards across the board
+          as work moves from planned to complete.
+        </p>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel form-panel">
+        <div class="panel-header">
+          <h2>Add Task</h2>
+          <p>Capture new volunteer work in a few seconds.</p>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <label>
+            Task title
+            <input type="text" id="title" name="title" placeholder="Set up donation desk" required>
+          </label>
+
+          <label>
+            Volunteer
+            <input type="text" id="assignee" name="assignee" placeholder="Asha" required>
+          </label>
+
+          <label>
+            Category
+            <input type="text" id="category" name="category" placeholder="Event setup">
+          </label>
+
+          <div class="grid-two">
+            <label>
+              Priority
+              <select id="priority" name="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+
+            <label>
+              Due date
+              <input type="date" id="dueDate" name="dueDate">
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea id="notes" name="notes" rows="4" placeholder="Bring 2 extension cords and table signs"></textarea>
+          </label>
+
+          <button type="submit" class="primary-btn">Add to Board</button>
+        </form>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="toolbar panel">
+          <div class="panel-header">
+            <h2>Board View</h2>
+            <p>Filter tasks and track progress at a glance.</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <label>
+              Search
+              <input type="search" id="searchInput" placeholder="Search task or volunteer">
+            </label>
+
+            <label>
+              Volunteer filter
+              <select id="volunteerFilter">
+                <option value="all">All volunteers</option>
+              </select>
+            </label>
+
+            <button type="button" id="resetBoardBtn" class="secondary-btn">Reset Sample Board</button>
+          </div>
+        </div>
+
+        <section class="board" id="board">
+          <div class="column" data-status="todo">
+            <div class="column-header todo">
+              <div>
+                <p class="column-label">Planned</p>
+                <h3>To Do</h3>
+              </div>
+              <span class="count-pill" data-count-for="todo">0</span>
+            </div>
+            <div class="drop-zone" data-status="todo"></div>
+          </div>
+
+          <div class="column" data-status="inprogress">
+            <div class="column-header inprogress">
+              <div>
+                <p class="column-label">Active</p>
+                <h3>In Progress</h3>
+              </div>
+              <span class="count-pill" data-count-for="inprogress">0</span>
+            </div>
+            <div class="drop-zone" data-status="inprogress"></div>
+          </div>
+
+          <div class="column" data-status="done">
+            <div class="column-header done">
+              <div>
+                <p class="column-label">Completed</p>
+                <h3>Done</h3>
+              </div>
+              <span class="count-pill" data-count-for="done">0</span>
+            </div>
+            <div class="drop-zone" data-status="done"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskCardTemplate">
+    <article class="task-card" draggable="true">
+      <div class="task-card-top">
+        <span class="priority-badge"></span>
+        <button type="button" class="delete-btn" aria-label="Delete task">×</button>
+      </div>
+      <h4 class="task-title"></h4>
+      <p class="task-notes"></p>
+      <div class="meta-list">
+        <span class="meta-chip assignee-chip"></span>
+        <span class="meta-chip category-chip"></span>
+        <span class="meta-chip due-chip"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

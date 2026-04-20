@@ -1,0 +1,9 @@
+{
+  "name": "volunteer-flow-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple local kanban board for tracking volunteer task progress.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
